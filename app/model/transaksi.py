@@ -9,7 +9,7 @@ class Transaksi(db.Model):
     id_layanan = db.Column(db.Integer, db.ForeignKey('layanan.id'), nullable=False)  # Menambahkan nullable=False jika diperlukan  
     berat = db.Column(db.Numeric(10, 2), nullable=False)  # Berat dalam format decimal  
     total_harga = db.Column(db.Numeric(10, 2), nullable=False)  # Total harga dalam format decimal  
-    status = db.Column(db.Enum('Pending', 'Selesai'), default='Pending')  # Status transaksi  
+    status = db.Column(db.Enum('Pending', 'Selesai', name='transaction_status'), default='Pending')  # Status transaksi
     created_at = db.Column(db.DateTime, server_default=db.func.current_timestamp())  # Tanggal dibuat  
     updated_at = db.Column(db.DateTime, server_default=db.func.current_timestamp(), onupdate=db.func.current_timestamp())  # Tanggal diperbarui  
   
