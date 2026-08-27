@@ -10,7 +10,7 @@ CORS(app)
 app.config.from_object(Config)  
   
 # Set secret key  
-app.secret_key = os.urandom(24)  # Menghasilkan secret key acak  
+app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
   
 db = SQLAlchemy(app)  
 migrate = Migrate(app, db)  

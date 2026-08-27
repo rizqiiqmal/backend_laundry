@@ -3,7 +3,8 @@ from app.model.transaksi import Transaksi
 from app.model.pelanggan import Pelanggan      
 from app.model.layanan import Layanan      
 from app import response      
-from flask import request    
+from flask import request
+import os
 import http.client    
 import json    
 
@@ -48,7 +49,9 @@ def send_whatsapp_message(id_pelanggan, id_transaksi):
 
     if pelanggan:      
         nomor_telepon = pelanggan.nomor_telepon      
-        token = "v4.public.eyJhbGlhcyI6Ik11aGFtbWFkIEZhcmlkIiwiZXhwIjoiMjAyNS0wMy0xMlQxNToxMTowMVoiLCJpYXQiOiIyMDI1LTAyLTEwVDE1OjExOjAxWiIsImlkIjoiNjI4Mzg5NzIzMTQwMiIsIm5iZiI6IjIwMjUtMDItMTBUMTU6MTE6MDFaIn3ePucbMVBncM6sODowMXckTPiq-fGRTSZyPIbz3P2PP-0wS4TFe5IyY80vVcmY9XqNtDG5WpspWaLv_sUUWbgB"  # Ganti dengan token yang valid dari api.wa.my.id      
+        token = os.environ.get("WHATSAPP_TOKEN")
+        if not token:
+            raise RuntimeError("WHATSAPP_TOKEN belum dikonfigurasi")
         message = (
             f"Pesanan atas nama {pelanggan.nama} telah selesai diproses!\n"
             f"Nama Layanan: {layanan.nama_layanan}\n"

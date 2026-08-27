@@ -71,9 +71,13 @@ def send_whatsapp_route():
         return jsonify({'error': 'Invalid request. Please provide a valid JSON with id_pelanggan.'}), 400
     
     id_pelanggan = data['id_pelanggan']
+    id_transaksi = data.get('id_transaksi')
+
+    if id_transaksi is None:
+        return jsonify({'error': 'Please provide id_transaksi.'}), 400
     
     try:
-        send_whatsapp_message(id_pelanggan)
+        send_whatsapp_message(id_pelanggan, id_transaksi)
         return jsonify({'message': 'WhatsApp message sent successfully.'}), 200
     except Exception as e:
         return jsonify({'error': f'Failed to send WhatsApp message: {str(e)}'}), 500
