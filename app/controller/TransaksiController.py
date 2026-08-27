@@ -91,8 +91,8 @@ def format_transaksi(datas):
             'nama_pelanggan': pelanggan.nama if pelanggan else 'Tidak Ditemukan',        
             'nomor_telepon': pelanggan.nomor_telepon if pelanggan else 'Tidak Ditemukan',        
             'nama_layanan': layanan.nama_layanan if layanan else 'Tidak Ditemukan',        
-            'berat': i.berat,            
-            'total_harga': i.total_harga,            
+            'berat': float(i.berat),
+            'total_harga': float(i.total_harga),
             'status': i.status,            
             'created_at': i.created_at,            
             'updated_at': i.updated_at            

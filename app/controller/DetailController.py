@@ -25,8 +25,8 @@ def detail_transaksi(id):
         data = {  
             'transaksi': {  
                 'id': transaksi.id,  
-                'berat': transaksi.berat,  
-                'total_harga': transaksi.total_harga,  
+                'berat': float(transaksi.berat),
+                'total_harga': float(transaksi.total_harga),
                 'status': transaksi.status,  
                 'created_at': transaksi.created_at,  
                 'updated_at': transaksi.updated_at  
